@@ -1,0 +1,1 @@
+{"name":"conectadoa","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vp dev","build":"vp build","preview":"vp preview","api":"node server/index.js"},"dependencies":{"dotenv":"^16.4.7","express":"^4.21.2"},"devDependencies":{"vite-plus":"latest"}}
