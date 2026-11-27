@@ -12,7 +12,8 @@ document.querySelector('#app').innerHTML = `
     <img src="${viteLogo}" class="vite" alt="Vite logo" />
   </div>
   <div>
-    <h1>Get started</h1>
+    <h1>ConectaDoa</h1>
+    <p id="api-status" style="font-size: 1.15rem; font-weight: 600; margin: 12px 0;">Status da API: carregando...</p>
     <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
   </div>
   <button id="counter" type="button" class="counter"></button>
@@ -58,3 +59,25 @@ document.querySelector('#app').innerHTML = `
 `
 
 setupCounter(document.querySelector('#counter'))
+
+async function carregarStatusApi() {
+  const statusEl = document.querySelector('#api-status')
+
+  try {
+    const resposta = await fetch('/api/health')
+    if (!resposta.ok) {
+      throw new Error(`HTTP ${resposta.status}`)
+    }
+
+    const dados = await resposta.json()
+    const dataFormatada = dados.timestamp
+      ? new Date(dados.timestamp).toLocaleString('pt-BR')
+      : new Date().toLocaleString('pt-BR')
+
+    statusEl.textContent = `Status da API: ${dados.status} — ${dataFormatada}`
+  } catch (erro) {
+    statusEl.textContent = `Status da API: erro (${erro.message})`
+  }
+}
+
+carregarStatusApi()
